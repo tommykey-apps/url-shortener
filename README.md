@@ -4,9 +4,15 @@ URLを短くしてクリック数も計測できるサービス。登録時にUR
 
 ## 構成図
 
-![Architecture](docs/architecture.svg)
+![構成図](docs/architecture.svg)
 
-> [docs/architecture.drawio](docs/architecture.drawio) を draw.io で開くと編集できる
+1. 画面は CloudFront が S3 から配る。`/api/*` と `/r/*` は API Gateway を通して Go の Lambda に送る
+2. 登録時に Lambda が Google Safe Browsing で危険なサイトかを照合する。要約ボタンを押すと Groq API に遷移先の要約を頼む
+3. 毎日 9:00 (日本時間) に EventBridge が別の Lambda を起動し、登録済みの URL を照合し直す。危険になったものには DynamoDB で印を付ける
+
+> [docs/architecture.drawio](docs/architecture.drawio) を draw.io で開くと編集できる。
+> 図を更新したら `xvfb-run -a drawio -x -f svg -o docs/architecture.svg docs/architecture.drawio` で書き出して commit する。
+> draw.io は 31.7 以降を使う。それより前の CLI は背景色を書き出さず、GitHub のダークモードで文字が背景に同化する。
 
 ## 使った技術
 
