@@ -12,12 +12,13 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
 	"devDependencies": {
-		"@digital-go-jp/design-tokens": "2.0.1",
-		"@sveltejs/adapter-auto": "latest",
-		"@sveltejs/adapter-static": "latest",
+		"@sveltejs/adapter-auto": "7.0.1",
+		"@sveltejs/adapter-static": "3.0.10",
 		"@sveltejs/kit": "^2.50.2",
 		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@tailwindcss/vite": "^4.2.2",
+		"lav-css": "https://codeload.github.com/lav-dd/lav-css/tar.gz/472a8f4470b4a749124e7a2cacc9b4fd6ac2ba15",
+		"lav-svelte": "https://codeload.github.com/lav-dd/lav-svelte/tar.gz/185a1a000b73ef6ee19f2555198f32fde9334a9a",
 		"svelte": "^5.54.0",
 		"svelte-check": "^4.4.2",
 		"tailwindcss": "^4.2.2",
