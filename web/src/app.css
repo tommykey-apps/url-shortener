@@ -1,19 +1,5 @@
-/*
- * デジタル庁デザインシステム準拠のスタイル入口。
- * 色・書体・角丸・影は @digital-go-jp/design-tokens のトークンだけを使う。
- * Tailwind は配置 (flex / gap / 余白 / 幅) にだけ使い、色と文字サイズの既定パレットは無効化する。
- */
 @import 'tailwindcss';
-@import '@digital-go-jp/design-tokens/dist/tokens.css';
-
-@import './lib/dads/global.css';
-@import './lib/dads/link.css';
-@import './lib/dads/button.css';
-@import './lib/dads/form-control-label.css';
-@import './lib/dads/input-text.css';
-@import './lib/dads/table.css';
-@import './lib/dads/notification-banner.css';
-@import './lib/dads/page-navigation.css';
+@import 'lav-svelte/lav.css';
 
 @theme {
 	/* Tailwind の色・文字サイズ・書体・角丸・影の既定値を捨て、トークン以外を使えなくする */
@@ -27,13 +13,12 @@
 	--font-mono: var(--font-family-mono);
 }
 
-@layer base {
-	body {
-		background-color: var(--color-neutral-white);
-		color: var(--color-neutral-solid-gray-900);
-		font-family: var(--font-family-sans);
-		font-size: var(--font-size-16);
-		line-height: var(--line-height-170);
-		letter-spacing: 0.02em;
-	}
+html,
+body {
+	background-color: var(--lav-color-bg);
+	color: var(--lav-color-text);
+	font-family: var(--font-family-sans);
+	font-size: var(--font-size-16);
+	line-height: var(--line-height-170);
+	letter-spacing: 0.02em;
 }

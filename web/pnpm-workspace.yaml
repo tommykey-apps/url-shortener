@@ -1,12 +1,6 @@
 allowBuilds:
-  '"': true
-  '[': true
-  \: true
-  ']': true
-  b: true
-  d: true
-  e: true
-  i: true
-  l: true
-  s: true
-  u: true
+  esbuild: false
+
+overrides:
+  # lav-css は推移的な Git 参照ではなく、直下の固定版を使う。
+  lav-svelte>lav-css: '-'
